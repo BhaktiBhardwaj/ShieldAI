@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldAI - New Report</title>
+  <style>
+    /* Dark Theme Base */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0d1117;
+      color: #e6edf3;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #161b22;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #58a6ff;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #c9d1d9;
+    }
+
+    input[type="text"],
+    textarea,
+    input[type="date"],
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      color: #e6edf3;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    input[type="file"] {
+      padding: 5px;
+    }
+
+    select option {
+      background-color: #161b22;
+      color: #e6edf3;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #238636;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2ea043;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛡️ ShieldAI - New Report</h1>
+    <form>
+      <!-- Title -->
+      <label for="title">Title of Report</label>
+      <input type="text" id="title" name="title" placeholder="Enter report title" required>
+
+      <!-- Description -->
+      <label for="description">Brief Description</label>
+      <textarea id="description" name="description" placeholder="Enter short description"></textarea>
+
+      <!-- Date -->
+      <label for="date">Date of Creation</label>
+      <input type="date" id="date" name="date" required>
+
+      <!-- Type of Report -->
+      <label for="type">Type of Report</label>
+      <select id="type" name="type" required>
+        <option value="" disabled selected>Select type</option>
+        <option value="automated">Automated</option>
+        <option value="manual">Manual</option>
+        <option value="scheduled">Scheduled</option>
+      </select>
+
+      <!-- Format -->
+      <label for="format">Format of Report</label>
+      <select id="format" name="format" required>
+        <option value="" disabled selected>Select format</option>
+        <option value="pdf">PDF</option>
+        <option value="excel">Excel</option>
+        <option value="docx">DOCX</option>
+      </select>
+
+      <!-- Category -->
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="" disabled selected>Select category</option>
+        <option value="security">Security</option>
+        <option value="network">Network</option>
+        <option value="compliance">Compliance</option>
+        <option value="custom">Custom</option>
+      </select>
+
+      <!-- File Upload -->
+      <label for="file">Upload File</label>
+      <input type="file" id="file" name="file" required>
+
+      <!-- Submit -->
+      <button type="submit">Submit Report</button>
+    </form>
+  </div>
+</body>
+</html>

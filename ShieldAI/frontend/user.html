@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d1117;
+      color: #fff;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(22, 27, 34, 0.9);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+      backdrop-filter: blur(6px);
+      box-sizing: border-box;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #c9d1d9;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+
+    /* Page Header (Title + Actions) */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      margin-top: 15px;
+    }
+
+    .page-header h1 {
+      font-size: 26px;
+      color: #58a6ff;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .header-actions button {
+      background: #21262d;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .header-actions button:hover {
+      background: #2d2d2d;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 20px 30px;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      background: #161b22;
+      color: #fff;
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      flex: 1;
+      min-width: 150px;
+      background: #161b22;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    /* User Cards */
+    .user-card {
+      background: #161b22;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .user-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .avatar {
+      background: #30363d;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .user-actions button {
+      background: #21262d;
+      border: none;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #30363d;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin: 2px;
+      font-size: 12px;
+    }
+
+    .active { color: #2ea043; }
+    .inactive { color: #f85149; }
+    .admin { color: #ff7b72; }
+    .analyst { color: #58a6ff; }
+    .manager { color: #f0c929; }
+    .operator { color: #7ee787; }
+    .auditor { color: #a371f7; }
+
+    /* Roles */
+    .roles {
+      margin-top: 30px;
+      background: #161b22;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .roles h3 {
+      margin-bottom: 15px;
+    }
+
+    .role-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">🛡️ ShieldAI</div>
+    <ul>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/threat-management">Threats</a></li>
+      <li><a href="/analytics">Analytics</a></li>
+      <li><a href="/reports">Reports</a></li>
+      <li><a href="/users">Users</a></li>
+      <li><a href="/settings">Settings</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <h1>User Management</h1>
+  </div>
+
+  <div class="main">
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search users...">
+      </div>
+
+    <div class="stats">
+      <div class="stat-card">Total Users <br><b>32</b></div>
+      <div class="stat-card">Active Now <br><b>18</b></div>
+      <div class="stat-card">New This Month <br><b>5</b></div>
+      <div class="stat-card">Pending Review <br><b>2</b></div>
+    </div>
+
+    <h2>User Directory</h2>
+
+    <div class="user-card">
+      <div class="user-header">
+        <div class="user-info">
+          <div class="avatar">RK</div>
+          <div>
+            <b>Rajesh Kumar</b> <span class="tag admin">Administrator</span><br>
+            <small>rajesh.kumar@shieldai.gov.in</small><br>
+            <span class="active">Active</span>
+          </div>
+        </div>
+        <div class="user-actions">
+          <button>View</button>
+          <button>Edit</button>
+          <button>Remove</button>
+        </div>
+      </div>
+      <p>Permissions:
+        <span class="tag">full access</span>
+        <span class="tag">user management</span>
+        <span class="tag">system config</span>
+      </p>
+    </div>
+
+    <div class="user-card">
+      <div class="user-header">
+        <div class="user-info">
+          <div class="avatar">PS</div>
+          <div>
+            <b>Priya Sharma</b> <span class="tag analyst">Analyst</span><br>
+            <small>priya.sharma@shieldai.gov.in</small><br>
+            <span class="active">Active</span>
+          </div>
+        </div>
+        <div class="user-actions">
+          <button>View</button>
+          <button>Edit</button>
+          <button>Remove</button>
+        </div>
+      </div>
+      <p>Permissions:
+        <span class="tag">read threats</span>
+        <span class="tag">create reports</span>
+        <span class="tag">view analytics</span>
+      </p>
+    </div>
+
+    <div class="roles">
+      <h3>Role Distribution</h3>
+      <div class="role-item"><span>Administrator</span><span>3 users</span></div>
+      <div class="role-item"><span>Manager</span><span>5 users</span></div>
+      <div class="role-item"><span>Analyst</span><span>12 users</span></div>
+      <div class="role-item"><span>Operator</span><span>8 users</span></div>
+      <div class="role-item"><span>Auditor</span><span>4 users</span></div>
+    </div>
+
+  </div>
+
+</body>
+</html>

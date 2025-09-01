@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Export</title>
+    <style>
+        /* Global */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #0d1117;
+            color: #fff;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(22, 27, 34, 0.9);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            backdrop-filter: blur(6px);
+            box-sizing: border-box;
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #c9d1d9;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Header */
+        header {
+            padding: 20px 60px;
+            border-bottom: 1px solid #222;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .header-actions {
+            position: absolute;
+            top: 20px;
+            right: 60px;
+        }
+
+        .header-actions button {
+            background: #161b22;
+            border: none;
+            padding: 8px 12px;
+            margin-left: 5px;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Top bar */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            padding: 15px 60px;
+            gap: 20px;
+        }
+
+        .top-bar input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background: #161b22;
+            color: #fff;
+        }
+
+        .top-bar select,
+        .new-report {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background: #161b22;
+            color: #fff;
+        }
+
+        .new-report {
+            background: #007bff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 20px;
+            padding: 15px 60px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: #161b22;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .stat-card h2 {
+            font-size: 22px;
+        }
+
+        .green {
+            color: #00ff87;
+        }
+
+        .yellow {
+            color: #ffcc00;
+            color: #eeeaea;
+        }
+
+        .blue {
+            color: #00c2ff;
+        }
+
+        /* Main Content */
+        .content {
+            display: flex;
+            gap: 40px;
+            padding: 20px 60px;
+        }
+
+        /* Reports */
+        .reports {
+            flex: 3;
+        }
+
+        .reports h2 {
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .report-card {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .report-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .tag.blue {
+            background: #007bff;
+        }
+
+        .tag.green {
+            background: #28a745;
+        }
+
+        .tag.yellow {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .tag.red {
+            background: #dc3545;
+        }
+
+        .tag.gray {
+            background: #444;
+        }
+
+        .report-meta {
+            font-size: 12px;
+            color: #aaa;
+            margin: 10px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .report-actions button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+
+        .view-btn {
+            background: #2d2d2d;
+            color: #fff;
+        }
+
+        .download-btn {
+            background: #007bff;
+            color: #fff;
+        }
+
+        /* Templates */
+        .templates {
+            flex: 1;
+        }
+
+        .templates h2 {
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .template-card {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .template-card small {
+            color: #aaa;
+        }
+
+        .template-card button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            background: #007bff;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🛡️ ShieldAI</div>
+        <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/threat-management">Threats</a></li>
+            <li><a href="/analytics">Analytics</a></li>
+            <li><a href="/reports">Reports</a></li>
+            <li><a href="/users">Users</a></li>
+            <li><a href="/settings">Settings</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Reports & Export</h1>
+        <p>Generate and manage threat analysis reports</p>
+    </header>
+
+    <section class="top-bar">
+        <input type="text" placeholder="Search reports...">
+        <select>
+            <option>All Types</option>
+            <option>Daily</option>
+            <option>Weekly</option>
+        </select>
+        <a href="/new-report" class="new-report">+ New Report</a>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Reports</p>
+            <h2>247</h2>
+        </div>
+        <div class="stat-card green">
+            <p>This Month</p>
+            <h2>32</h2>
+        </div>
+        <div class="stat-card yellow">
+            <p>Processing</p>
+            <h2>5</h2>
+        </div>
+        <div class="stat-card blue">
+            <p>Downloaded</p>
+            <h2>1.2K</h2>
+        </div>
+    </section>
+
+    <main class="content">
+        <div class="reports">
+            <h2>Recent Reports</h2>
+            <div class="report-card">
+                <div class="report-header">
+                    <span class="tag blue">RPT-2024-001</span>
+                    <span class="tag green">Completed</span>
+                    <span class="tag gray">Automated</span>
+                </div>
+                <h3>Weekly Threat Summary</h3>
+                <p>Comprehensive analysis of threats detected in the past week</p>
+                <div class="report-meta">
+                    <span>Created: 2024-01-15 09:30</span>
+                    <span>Size: 2.4 MB</span>
+                    <span>Format: PDF</span>
+                    <span>Category: Security Brief</span>
+                </div>
+                <div class="report-actions">
+                    <button class="view-btn">👁 View</button>
+                    <button class="download-btn">⬇ Download</button>
+                </div>
+            </div>
+        </div>
+
+        <aside class="templates">
+            <h2>Report Templates</h2>
+            <div class="template-card">
+                <h3>Daily Summary</h3>
+                <p>24-hour threat detection summary</p>
+                <small>Daily • PDF</small>
+                <button>Generate Report</button>
+            </div>
+        </aside>
+    </main>
+
+</body>
+</html>
